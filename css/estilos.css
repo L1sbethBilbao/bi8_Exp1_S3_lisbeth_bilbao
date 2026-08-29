@@ -1,0 +1,410 @@
+/* ============================================
+   Kivo — Estilos Semana 3
+   CSS externo: colores, tipografía, modelo de cajas
+   y selectores (clase, ID, pseudo-clases, nth-child)
+   ============================================ */
+
+/* --- Reset y modelo de cajas --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Variables globales --- */
+:root {
+  --color-fondo: #141820;
+  --color-superficie: #1e2633;
+  --color-texto: #e8eaed;
+  --color-texto-suave: #b0b8c4;
+  --color-acento: #ff7a18;
+  --color-acento-hover: #ff9540;
+  --color-borde: #3a4556;
+  --color-nav: #0f131a;
+  --fuente-principal: Arial, Helvetica, sans-serif;
+  --ancho-maximo: 960px;
+}
+
+/* --- Tipografía y colores base --- */
+body {
+  font-family: var(--fuente-principal);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--color-acento);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-acento-hover);
+  text-decoration: underline;
+}
+
+/* --- Contenedor principal --- */
+.container {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* --- Header --- */
+.site-header {
+  background-color: var(--color-nav);
+  color: var(--color-texto);
+  text-align: center;
+  padding: 24px 16px 0;
+  border-bottom: 3px solid var(--color-acento);
+  margin-bottom: 0;
+}
+
+.site-header .logo {
+  margin: 0 auto 12px;
+  border: 2px solid var(--color-borde);
+  border-radius: 8px;
+}
+
+.site-header h1 {
+  font-size: 2.2em;
+  font-weight: bold;
+  color: var(--color-acento);
+  margin-bottom: 8px;
+}
+
+.tagline {
+  color: var(--color-texto-suave);
+  font-size: 1em;
+  margin-bottom: 16px;
+}
+
+/* --- Navegación --- */
+.main-nav {
+  background-color: var(--color-superficie);
+  padding: 12px;
+  margin-top: 16px;
+  border-top: 1px solid var(--color-borde);
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-list li {
+  display: inline-block;
+  margin: 0 12px;
+}
+
+.nav-list a {
+  color: var(--color-texto);
+  font-weight: bold;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+.nav-list a:hover {
+  color: var(--color-acento);
+  border-color: var(--color-acento);
+  text-decoration: none;
+}
+
+/* Selector de atributo / estado activo (pseudo-clase + atributo) */
+.nav-list a[aria-current="page"] {
+  background-color: var(--color-acento);
+  color: #141820;
+  border-color: var(--color-acento);
+}
+
+.nav-list a[aria-current="page"]:hover {
+  color: #141820;
+  background-color: var(--color-acento-hover);
+}
+
+/* --- Secciones / cajas de contenido --- */
+.content-box {
+  background-color: var(--color-superficie);
+  border: 2px solid var(--color-borde);
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.content-box h2 {
+  color: var(--color-acento);
+  font-size: 1.5em;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--color-borde);
+  padding-bottom: 8px;
+}
+
+.content-box p {
+  margin-bottom: 12px;
+  color: var(--color-texto-suave);
+}
+
+/* --- Banner --- */
+.banner {
+  margin-bottom: 16px;
+}
+
+.banner img {
+  width: 100%;
+  border: 2px solid var(--color-borde);
+  border-radius: 6px;
+}
+
+.banner figcaption {
+  font-size: 0.9em;
+  color: var(--color-texto-suave);
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* --- Listas de categorías y pasos --- */
+.category-list,
+.steps-list {
+  margin-left: 24px;
+  margin-bottom: 8px;
+  color: var(--color-texto-suave);
+}
+
+.category-list li,
+.steps-list li {
+  margin-bottom: 8px;
+  padding: 4px 0;
+}
+
+/* --- Productos (modelo de cajas + nth-child) --- */
+.product-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+
+.product-card {
+  background-color: var(--color-fondo);
+  border: 2px solid var(--color-borde);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 0 0 16px;
+  text-align: center;
+}
+
+.product-card h3 {
+  font-size: 1.2em;
+  color: var(--color-texto);
+  margin-bottom: 12px;
+}
+
+.product-card img {
+  margin: 0 auto 12px;
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+}
+
+.product-card p {
+  font-size: 0.95em;
+  color: var(--color-texto-suave);
+  margin-bottom: 0;
+}
+
+/* Selector avanzado :nth-child — borde de acento distinto por producto */
+.product-list .product-card:nth-child(1) {
+  border-color: var(--color-acento);
+}
+
+.product-list .product-card:nth-child(2) {
+  border-color: #3b82f6;
+}
+
+.product-list .product-card:nth-child(3) {
+  border-color: #22c55e;
+}
+
+.product-card:hover {
+  background-color: #252d3d;
+}
+
+/* --- Botón / enlace destacado --- */
+.btn {
+  display: inline-block;
+  background-color: var(--color-acento);
+  color: #141820;
+  font-weight: bold;
+  padding: 10px 18px;
+  border: 2px solid var(--color-acento);
+  border-radius: 6px;
+  margin-top: 8px;
+}
+
+.btn:hover {
+  background-color: var(--color-acento-hover);
+  color: #141820;
+  text-decoration: none;
+}
+
+/* --- Selector de ID (evidencia para la pauta) --- */
+#contacto-principal {
+  border-color: var(--color-acento);
+}
+
+#destacados-section h2,
+#listado-section h2 {
+  letter-spacing: 0.02em;
+}
+
+/* --- Formulario de contacto --- */
+.contact-form {
+  margin-top: 8px;
+}
+
+.contact-form fieldset {
+  border: 2px solid var(--color-borde);
+  border-radius: 8px;
+  padding: 20px;
+  margin: 0;
+}
+
+.contact-form legend {
+  color: var(--color-acento);
+  font-weight: bold;
+  padding: 0 8px;
+}
+
+.contact-form label {
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 4px;
+  color: var(--color-texto);
+  font-weight: bold;
+}
+
+.contact-form .option-label {
+  display: inline-block;
+  font-weight: normal;
+  margin-right: 16px;
+  margin-top: 4px;
+}
+
+.contact-form .form-group-label {
+  margin-top: 16px;
+  margin-bottom: 4px;
+  color: var(--color-texto);
+  font-weight: bold;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  max-width: 480px;
+  padding: 10px;
+  margin-bottom: 4px;
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-principal);
+  font-size: 1em;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: 2px solid var(--color-acento);
+  border-color: var(--color-acento);
+}
+
+.form-actions {
+  margin-top: 20px;
+}
+
+.contact-form button {
+  font-family: var(--fuente-principal);
+  font-size: 1em;
+  font-weight: bold;
+  padding: 10px 18px;
+  margin-right: 8px;
+  margin-top: 8px;
+  border: 2px solid var(--color-acento);
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: var(--color-acento);
+  color: #141820;
+}
+
+.contact-form button[type="reset"] {
+  background-color: transparent;
+  color: var(--color-texto);
+  border-color: var(--color-borde);
+}
+
+.contact-form button:hover {
+  background-color: var(--color-acento-hover);
+  border-color: var(--color-acento-hover);
+  color: #141820;
+}
+
+.contact-form button[type="reset"]:hover {
+  background-color: var(--color-borde);
+  color: var(--color-texto);
+  border-color: var(--color-texto-suave);
+}
+
+/* --- Footer --- */
+.site-footer {
+  background-color: var(--color-nav);
+  color: var(--color-texto-suave);
+  text-align: center;
+  padding: 20px 16px;
+  margin-top: 24px;
+  border-top: 3px solid var(--color-acento);
+  font-size: 0.9em;
+}
+
+.site-footer p {
+  margin-bottom: 8px;
+}
+
+.site-footer a {
+  color: var(--color-acento);
+}
+
+.site-footer a:hover {
+  color: var(--color-acento-hover);
+}
+
+/* --- Ajuste básico responsivo --- */
+@media (max-width: 600px) {
+  .site-header h1 {
+    font-size: 1.8em;
+  }
+
+  .nav-list li {
+    display: block;
+    margin: 8px 0;
+  }
+
+  .content-box {
+    padding: 16px;
+  }
+
+  .contact-form input[type="text"],
+  .contact-form input[type="email"],
+  .contact-form select,
+  .contact-form textarea {
+    max-width: 100%;
+  }
+}
