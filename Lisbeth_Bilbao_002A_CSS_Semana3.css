@@ -1,7 +1,8 @@
 /* ============================================
    Kivo — Estilos Semana 3
-   CSS externo: colores, tipografía, modelo de cajas
-   y selectores (clase, ID, pseudo-clases, nth-child)
+   CSS externo: modelo de cajas, variables,
+   Flexbox (nav/footer), CSS Grid (layout/contenido)
+   y media queries mobile-first (768 / 1024)
    ============================================ */
 
 /* --- Reset y modelo de cajas --- */
@@ -22,11 +23,20 @@
   --color-borde: #3a4556;
   --color-nav: #0f131a;
   --fuente-principal: Arial, Helvetica, sans-serif;
-  --ancho-maximo: 960px;
+  --ancho-maximo: 1080px;
+  --espacio: 16px;
 }
 
-/* --- Tipografía y colores base --- */
+/* --- Página: Grid en tres filas (header / contenido / footer) --- */
+html,
 body {
+  min-height: 100%;
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
   font-family: var(--fuente-principal);
   font-size: 16px;
   line-height: 1.6;
@@ -50,31 +60,70 @@ a:hover {
   text-decoration: underline;
 }
 
-/* --- Contenedor principal --- */
-.container {
+/* --- Layout principal: Grid áreas main + aside --- */
+.layout {
+  display: grid;
+  grid-template-areas:
+    "main"
+    "aside";
+  grid-template-columns: 1fr;
+  gap: var(--espacio);
   max-width: var(--ancho-maximo);
+  width: 100%;
   margin: 0 auto;
   padding: 24px 16px;
 }
 
-/* --- Header --- */
+.site-main {
+  grid-area: main;
+}
+
+.site-aside {
+  grid-area: aside;
+}
+
+/* --- Header + marca: Flexbox --- */
 .site-header {
   background-color: var(--color-nav);
   color: var(--color-texto);
-  text-align: center;
   padding: 24px 16px 0;
   border-bottom: 3px solid var(--color-acento);
-  margin-bottom: 0;
+}
+
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio);
+  max-width: var(--ancho-maximo);
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.brand,
+.brand-text {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
 }
 
 .site-header .logo {
-  margin: 0 auto 12px;
   border: 2px solid var(--color-borde);
   border-radius: 8px;
 }
 
 .site-header h1 {
-  font-size: 2.2em;
+  font-size: 1.8em;
   font-weight: bold;
   color: var(--color-acento);
   margin-bottom: 8px;
@@ -83,34 +132,42 @@ a:hover {
 .tagline {
   color: var(--color-texto-suave);
   font-size: 1em;
-  margin-bottom: 16px;
+  overflow-wrap: break-word;
 }
 
-/* --- Navegación --- */
+/* --- Navegación: Flexbox --- */
 .main-nav {
   background-color: var(--color-superficie);
   padding: 12px;
-  margin-top: 16px;
+  width: 100%;
   border-top: 1px solid var(--color-borde);
+  display: flex;
+  justify-content: center;
 }
 
 .nav-list {
   list-style: none;
-  padding: 0;
-  margin: 0;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
 }
 
 .nav-list li {
-  display: inline-block;
-  margin: 0 12px;
+  flex: 1 1 auto;
 }
 
 .nav-list a {
+  display: block;
   color: var(--color-texto);
   font-weight: bold;
   padding: 6px 12px;
   border: 1px solid transparent;
   border-radius: 4px;
+  text-align: center;
 }
 
 .nav-list a:hover {
@@ -119,7 +176,6 @@ a:hover {
   text-decoration: none;
 }
 
-/* Selector de atributo / estado activo (pseudo-clase + atributo) */
 .nav-list a[aria-current="page"] {
   background-color: var(--color-acento);
   color: #141820;
@@ -136,8 +192,12 @@ a:hover {
   background-color: var(--color-superficie);
   border: 2px solid var(--color-borde);
   border-radius: 8px;
-  padding: 20px;
-  margin: 20px 0;
+  padding: 16px;
+  margin: 0 0 20px;
+}
+
+.content-box:last-child {
+  margin-bottom: 0;
 }
 
 .content-box h2 {
@@ -185,10 +245,12 @@ a:hover {
   padding: 4px 0;
 }
 
-/* --- Productos (modelo de cajas + nth-child) --- */
+/* --- Productos: CSS Grid + nth-child --- */
 .product-list {
   list-style: none;
-  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio);
   margin: 16px 0;
 }
 
@@ -197,8 +259,9 @@ a:hover {
   border: 2px solid var(--color-borde);
   border-radius: 8px;
   padding: 16px;
-  margin: 0 0 16px;
   text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out;
 }
 
 .product-card h3 {
@@ -219,7 +282,6 @@ a:hover {
   margin-bottom: 0;
 }
 
-/* Selector avanzado :nth-child — borde de acento distinto por producto */
 .product-list .product-card:nth-child(1) {
   border-color: var(--color-acento);
 }
@@ -234,6 +296,7 @@ a:hover {
 
 .product-card:hover {
   background-color: #252d3d;
+  transform: scale(1.05);
 }
 
 /* --- Botón / enlace destacado --- */
@@ -264,7 +327,7 @@ a:hover {
   letter-spacing: 0.02em;
 }
 
-/* --- Formulario de contacto --- */
+/* --- Formulario: Grid label | campo --- */
 .contact-form {
   margin-top: 8px;
 }
@@ -276,6 +339,12 @@ a:hover {
   margin: 0;
 }
 
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
 .contact-form legend {
   color: var(--color-acento);
   font-weight: bold;
@@ -283,23 +352,26 @@ a:hover {
 }
 
 .contact-form label {
-  display: block;
-  margin-top: 12px;
-  margin-bottom: 4px;
   color: var(--color-texto);
   font-weight: bold;
 }
 
+.contact-form .option-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+}
+
 .contact-form .option-label {
-  display: inline-block;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-weight: normal;
-  margin-right: 16px;
-  margin-top: 4px;
 }
 
 .contact-form .form-group-label {
-  margin-top: 16px;
-  margin-bottom: 4px;
+  margin: 0;
   color: var(--color-texto);
   font-weight: bold;
 }
@@ -309,9 +381,7 @@ a:hover {
 .contact-form select,
 .contact-form textarea {
   width: 100%;
-  max-width: 480px;
   padding: 10px;
-  margin-bottom: 4px;
   border: 1px solid var(--color-borde);
   border-radius: 4px;
   background-color: var(--color-fondo);
@@ -328,7 +398,10 @@ a:hover {
 }
 
 .form-actions {
-  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
 }
 
 .contact-form button {
@@ -336,8 +409,6 @@ a:hover {
   font-size: 1em;
   font-weight: bold;
   padding: 10px 18px;
-  margin-right: 8px;
-  margin-top: 8px;
   border: 2px solid var(--color-acento);
   border-radius: 6px;
   cursor: pointer;
@@ -363,19 +434,26 @@ a:hover {
   border-color: var(--color-texto-suave);
 }
 
-/* --- Footer --- */
+/* --- Footer: Flexbox --- */
 .site-footer {
   background-color: var(--color-nav);
   color: var(--color-texto-suave);
-  text-align: center;
   padding: 20px 16px;
   margin-top: 24px;
   border-top: 3px solid var(--color-acento);
   font-size: 0.9em;
 }
 
-.site-footer p {
-  margin-bottom: 8px;
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  text-align: center;
 }
 
 .site-footer a {
@@ -386,25 +464,88 @@ a:hover {
   color: var(--color-acento-hover);
 }
 
-/* --- Ajuste básico responsivo --- */
-@media (max-width: 600px) {
+/* --- Tablet: desde 768px --- */
+@media (min-width: 768px) {
   .site-header h1 {
-    font-size: 1.8em;
+    font-size: 2.2em;
+  }
+
+  .header-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .brand {
+    flex-direction: row;
+    text-align: left;
+    align-items: center;
+    flex: 1 1 280px;
+    gap: 16px;
+  }
+
+  .main-nav {
+    width: auto;
+    flex: 0 1 auto;
+    border-top: none;
+    border-radius: 8px;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    width: auto;
+    gap: 12px;
   }
 
   .nav-list li {
-    display: block;
-    margin: 8px 0;
+    flex: 0 1 auto;
+  }
+
+  .layout {
+    grid-template-areas: "main aside";
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
   }
 
   .content-box {
-    padding: 16px;
+    padding: 20px;
   }
 
-  .contact-form input[type="text"],
-  .contact-form input[type="email"],
-  .contact-form select,
+  .product-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr 2fr;
+    align-items: center;
+  }
+
+  .form-actions {
+    grid-column: 1 / -1;
+  }
+
   .contact-form textarea {
-    max-width: 100%;
+    align-self: start;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+/* --- Escritorio: desde 1024px --- */
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 3fr) minmax(240px, 1fr);
+  }
+
+  .product-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .nav-list {
+    gap: 16px;
   }
 }

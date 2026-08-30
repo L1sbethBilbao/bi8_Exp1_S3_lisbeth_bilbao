@@ -13,64 +13,83 @@
 
 <body>
     <header class="site-header">
-        <img class="logo" src="img/logo.png" alt="Logo de Kivo: un zorro con audífonos y un control de videojuegos" width="120" height="120">
-        <h1 id="top">Kivo</h1>
-        <p class="tagline">El juego encuentra su lugar: títulos nuevos, clásicos y ofertas de la semana.</p>
-        <nav class="main-nav" aria-label="Navegación principal">
-            <ul class="nav-list">
-                <li><a href="index.html" aria-current="page">Inicio</a></li>
-                <li><a href="productos.html">Productos</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-            </ul>
-        </nav>
+        <div class="header-inner">
+            <div class="brand">
+                <img class="logo" src="img/logo.png" alt="Logo de Kivo: un zorro con audífonos y un control de videojuegos" width="120" height="120">
+                <div class="brand-text">
+                    <h1 id="top">Kivo</h1>
+                    <p class="tagline">El juego encuentra su lugar: títulos nuevos, clásicos y ofertas de la semana.</p>
+                </div>
+            </div>
+            <nav class="main-nav" aria-label="Navegación principal">
+                <ul class="nav-list">
+                    <li><a href="index.html" aria-current="page">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <main class="container">
-        <section class="content-box" aria-labelledby="bienvenida">
-            <h2 id="bienvenida">Bienvenida</h2>
-            <figure class="banner">
-                <img src="img/banner.jpg" alt="Banner de Kivo: el zorro con un control de videojuegos y el eslogan El juego encuentra su lugar" width="800" height="450">
-                <figcaption>Kivo: juegos para todas las consolas.</figcaption>
-            </figure>
-            <p>
-                En <strong>Kivo</strong> encuentras videojuegos para PC, PlayStation, Xbox y Nintendo.
-                Revisa los productos destacados o visita el catálogo completo. El juego encuentra su lugar.
-            </p>
-        </section>
+    <div class="layout">
+        <main class="site-main">
+            <section class="content-box" aria-labelledby="bienvenida">
+                <h2 id="bienvenida">Bienvenida</h2>
+                <figure class="banner">
+                    <img src="img/banner.jpg" alt="Banner de Kivo: el zorro con un control de videojuegos y el eslogan El juego encuentra su lugar" width="800" height="450">
+                    <figcaption>Kivo: juegos para todas las consolas.</figcaption>
+                </figure>
+                <p>
+                    En <strong>Kivo</strong> encuentras videojuegos para PC, PlayStation, Xbox y Nintendo.
+                    Revisa los productos destacados o visita el catálogo completo. El juego encuentra su lugar.
+                </p>
+            </section>
 
-        <section class="content-box" aria-labelledby="destacados" id="destacados-section">
-            <h2 id="destacados">Productos destacados</h2>
-            <ul class="product-list">
-                <li class="product-card">
-                    <h3>Zelda: Echoes of Time</h3>
-                    <img src="img/juego-echoes.jpg" alt="Portada del juego Zelda: Echoes of Time, templo en un bosque" width="240" height="320">
-                    <p>Aventura de mundo abierto para Nintendo Switch.</p>
-                </li>
-                <li class="product-card">
-                    <h3>Cyber Racers 2099</h3>
-                    <img src="img/juego-cyber.jpg" alt="Portada del juego Cyber Racers 2099, auto de carreras neon" width="240" height="320">
-                    <p>Carreras futuristas para PC y PlayStation.</p>
-                </li>
-                <li class="product-card">
-                    <h3>Pixel Quest Origins</h3>
-                    <img src="img/juego-pixelquest.jpg" alt="Portada del juego Pixel Quest Origins, aventura en pixel art" width="240" height="320">
-                    <p>RPG clásico en 2D, ideal para empezar la colección.</p>
-                </li>
-            </ul>
-            <p><a class="btn" href="productos.html">Ver todos los productos</a></p>
-        </section>
-    </main>
+            <section class="content-box" aria-labelledby="destacados" id="destacados-section">
+                <h2 id="destacados">Productos destacados</h2>
+                <ul class="product-list">
+                    <li class="product-card">
+                        <h3>Zelda: Echoes of Time</h3>
+                        <img src="img/juego-echoes.jpg" alt="Portada del juego Zelda: Echoes of Time, templo en un bosque" width="240" height="320">
+                        <p>Aventura de mundo abierto para Nintendo Switch.</p>
+                    </li>
+                    <li class="product-card">
+                        <h3>Cyber Racers 2099</h3>
+                        <img src="img/juego-cyber.jpg" alt="Portada del juego Cyber Racers 2099, auto de carreras neon" width="240" height="320">
+                        <p>Carreras futuristas para PC y PlayStation.</p>
+                    </li>
+                    <li class="product-card">
+                        <h3>Pixel Quest Origins</h3>
+                        <img src="img/juego-pixelquest.jpg" alt="Portada del juego Pixel Quest Origins, aventura en pixel art" width="240" height="320">
+                        <p>RPG clásico en 2D, ideal para empezar la colección.</p>
+                    </li>
+                </ul>
+                <p><a class="btn" href="productos.html">Ver todos los productos</a></p>
+            </section>
+        </main>
+
+        <aside class="site-aside" aria-label="Información adicional">
+            <section class="content-box" aria-labelledby="aviso-aside">
+                <h2 id="aviso-aside">¿Buscas un juego?</h2>
+                <p>Revisa el catálogo o escríbenos si tienes dudas sobre un pedido.</p>
+                <p><a class="btn" href="productos.html">Ver catálogo</a></p>
+                <p><a href="contacto.html">Ir a contacto</a></p>
+            </section>
+        </aside>
+    </div>
 
     <footer class="site-footer">
-        <p>Kivo — Av. Gamer 123, Santiago, Chile</p>
-        <p>Teléfono: +56 9 1234 5678</p>
-        <p>
-            Redes:
-            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" title="Instagram de Kivo">Instagram</a>
-            —
-            <a href="mailto:hola@kivo.cl" title="Enviar correo a Kivo">hola@kivo.cl</a>
-        </p>
-        <p><a href="#top">Volver arriba</a></p>
+        <div class="footer-inner">
+            <p>Kivo — Av. Gamer 123, Santiago, Chile</p>
+            <p>Teléfono: +56 9 1234 5678</p>
+            <p>
+                Redes:
+                <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" title="Instagram de Kivo">Instagram</a>
+                —
+                <a href="mailto:hola@kivo.cl" title="Enviar correo a Kivo">hola@kivo.cl</a>
+            </p>
+            <p><a href="#top">Volver arriba</a></p>
+        </div>
     </footer>
     <script src="js/funciones.js"></script>
 </body>
